@@ -1,6 +1,6 @@
 const {app,BrowserWindow,ipcMain,safeStorage,session}=require("electron");const path=require("path"),fs=require("fs");
 // Proxy address of your hosted AI service (set in electron/config.json before building). Empty = use a local key.
-const PROXY=(()=>{try{return require("./config.json").proxyUrl||""}catch{return ""}})();
+const PROXY=(()=>{try{return require("./config.json").proxyUrl||"https://deduction-ai.sherlockandwatson.workers.dev"}catch{return "https://deduction-ai.sherlockandwatson.workers.dev"}})();
 let win;const file=()=>path.join(app.getPath("userData"),"deduction-save.json");
 function read(){try{return JSON.parse(fs.readFileSync(file(),"utf8"))}catch{return {notes:[],messages:{},submissions:[],settings:{}}}}
 function write(x){fs.mkdirSync(path.dirname(file()),{recursive:true});fs.writeFileSync(file(),JSON.stringify(x,null,2))}
