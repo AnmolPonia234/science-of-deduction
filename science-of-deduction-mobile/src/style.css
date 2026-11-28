@@ -34,3 +34,25 @@
   .bubble{max-width:92%}
   .composer input{min-width:0}
 }
+
+/* Phone chat layout: contacts become a row on top, messages use the full width */
+@media (max-width:760px){
+  .chat-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:calc(100vh - 230px);height:calc(100dvh - 230px);min-height:430px;margin:0;border-left:0;border-right:0}
+  .contact-list{border-right:0;border-bottom:1px solid var(--line);padding:8px 6px;display:flex;overflow-x:auto;gap:2px;-webkit-overflow-scrolling:touch}
+  .contact-list h2{display:none}
+  .contact{width:auto;flex:0 0 auto;flex-direction:column;align-items:center;gap:4px;padding:6px 8px;min-width:76px;text-align:center}
+  .contact small,.contact .lastmsg{display:none}
+  .contact b{font-size:11px;white-space:nowrap}
+  .conversation-head{padding:10px 12px}
+  .messages{padding:10px 10px 6px;min-height:0}
+  .bubble-row{margin:10px 0;gap:6px}
+  .bubble{max-width:84%;padding:9px 11px}
+  .bubble small{display:block;font-size:9px;margin-bottom:2px}
+  .bubble p{font-size:14px;line-height:1.5;margin-top:4px}
+  .bubble-avatar{width:24px;height:24px;font-size:8px}
+  .composer-tools{height:auto;min-height:34px;flex-wrap:wrap;padding:6px 10px;gap:8px}
+  .composer{padding:8px;gap:6px;position:sticky;bottom:0;background:#10161c}
+  .composer input{font-size:16px;padding:10px}
+  .composer button{flex:0 0 auto}
+  .empty-chat{margin:28px auto;padding:0 10px}
+}
