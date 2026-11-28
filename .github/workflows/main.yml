@@ -12,6 +12,9 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: science-of-deduction
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +31,6 @@ jobs:
         with:
           name: desktop-${{ matrix.os }}
           path: |
-            dist/*.exe
-            dist/*.dmg
+            science-of-deduction/dist/*.exe
+            science-of-deduction/dist/*.dmg
           if-no-files-found: error
