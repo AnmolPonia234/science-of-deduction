@@ -56,3 +56,4 @@
   .composer button{flex:0 0 auto}
   .empty-chat{margin:28px auto;padding:0 10px}
 }
+body{outline:8px solid red !important}
